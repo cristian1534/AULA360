@@ -8,8 +8,12 @@ export class PGRepository implements IUserRepository {
     try {
       const client = await clientGenerator();
       user.id = uuidGenerator();
-      const query =
-        "INSERT INTO users (uuid, name, email, password, role, school_id) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, uuid, role, school_id";
+      const query = `
+        INSERT INTO users (uuid, name, email, password, role, school_id) 
+        VALUES ($1, $2, $3, $4, $5, $6)
+        RETURNING id, uuid, role, school_id,
+          (SELECT json_agg(s) FROM students s WHERE s.school_id = $6) AS students
+      `;
       const values = [user.id, user.name, user.email, user.password, user.role, user.school_id];
       const res = await client.query(query, values);
       client.release();

@@ -3,6 +3,7 @@ import cors from "cors";
 
 import userRoutes from "./user/infrastructure/routes/user.routes";
 import schoolRoutes from "./school/infrastructure/routes/school.routes";
+import studentRoutes from "./student/infrastructure/routes/student.routes";
 
 const app = express();
 app.use(cors());
@@ -11,6 +12,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/users", userRoutes);
 app.use("/schools", schoolRoutes);
+app.use("/students", studentRoutes);
 
 app.get("/", (_, res) => {
   res.send(`
