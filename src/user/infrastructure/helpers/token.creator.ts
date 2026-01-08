@@ -1,6 +1,6 @@
 import jwt from "jwt-simple";
 import moment from "moment";
-import { IUserEntity } from "../../domain/user.entity";
+import { IParentEntity } from "../../domain/user.entity";
 import "dotenv/config";
 
 interface Payload {
@@ -9,7 +9,7 @@ interface Payload {
   exp: number;
 }
 
-export const createToken = (user: IUserEntity) => {
+export const createToken = (user: IParentEntity) => {
   const secretToken: string = process.env.SECRET_TOKEN as string;
   const payload: Payload = {
     sub: user.uuid,

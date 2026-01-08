@@ -1,7 +1,6 @@
-import { IAuthEntity, IUserEntity } from "./user.entity";
+import { IAuthEntity, IParentEntity } from "./user.entity";
 
 export interface IUserRepository {
-    create(user: IUserEntity): Promise<IUserEntity | null>;
-
-    logIn(auth: IAuthEntity): Promise<IUserEntity | null>;
+    create(user: IParentEntity): Promise<IParentEntity | null>;
+    logIn(auth: IAuthEntity): Promise<IParentEntity | null>;
 }
